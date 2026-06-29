@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+
+<style>
+body{
+background:#111827;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:Arial;
+}
+
+.box{
+background:white;
+padding:30px;
+border-radius:10px;
+width:350px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+button{
+width:100%;
+padding:10px;
+background:#2563eb;
+color:white;
+border:none;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Login</h2>
+
+<input type="email" id="email" placeholder="Email">
+
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<p>
+<a href="/signup">Create Account</a>
+</p>
+
+</div>
+
+<script>
+async function login(){
+
+let email=document.getElementById("email").value;
+let password=document.getElementById("password").value;
+
+let res=await fetch("/login_api",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+email:email,
+password:password
+})
+});
+
+let data=await res.json();
+
+if(data.success){
+window.location="/chat";
+}
+else{
+alert(data.message);
+}
+}
+</script>
+
+</body>
+</html>
